@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Căn phòng bí mật</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#ffdbe9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#game{
+width:900px;
+height:520px;
+border-radius:24px;
+overflow:hidden;
+position:relative;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+/*================ PHÒNG =================*/
+
+#room{
+position:absolute;
+inset:0;
+background:#f7e8d5;
+transition:.4s;
+overflow:hidden;
+}
+
+#room.dark{
+background:#222;
+}
+
+#ceiling{
+position:absolute;
+top:0;
+width:100%;
+height:55px;
+background:#efe0cc;
+}
+
+#floor{
+position:absolute;
+bottom:0;
+width:100%;
+height:120px;
+background:#c99763;
+}
+
+/*================ ĐÈN =================*/
+
+#lamp{
+position:absolute;
+left:50%;
+top:0;
+transform:translateX(-50%);
+display:flex;
+flex-direction:column;
+align-items:center;
+z-index:5;
+}
+
+#wire{
+width:4px;
+height:40px;
+background:#666;
+}
+
+#cap{
+width:18px;
+height:8px;
+background:#8d8d8d;
+border-radius:5px 5px 0 0;
+}
+
+#bulb{
+width:42px;
+height:42px;
+background:#ffe25a;
+border-radius:50%;
+position:relative;
+box-shadow:0 0 35px #fff27b;
+transition:.35s;
+}
+
+#bulb::before{
+content:"";
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+top:7px;
+width:18px;
+height:8px;
+border-radius:50%;
+background:rgba(255,255,255,.55);
+}
+
+#bulb::after{
+content:"";
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:-8px;
+width:16px;
+height:8px;
+background:#999;
+border-radius:0 0 4px 4px;
+}
+
+#room.dark #bulb{
+background:#666;
+box-shadow:none;
+}
+
+#light{
+position:absolute;
+left:50%;
+top:68px;
+transform:translateX(-50%);
+width:320px;
+height:250px;
+border-radius:50%;
+background:radial-gradient(circle,#fff9b7 0%,rgba(255,255,180,.35) 60%,transparent 100%);
+transition:.35s;
+pointer-events:none;
+}
+
+#room.dark #light{
+opacity:0;
+}
+
+/*================ CỬA =================*/
+
+#door{
+position:absolute;
+left:50%;
+bottom:120px;
+transform:translateX(-50%);
+width:150px;
+height:220px;
+background:#8d5b2d;
+border-radius:14px 14px 0 0;
+cursor:pointer;
+}
+
+#door::after{
+content:"";
+position:absolute;
+right:18px;
+top:108px;
+width:10px;
+height:10px;
+background:gold;
+border-radius:50%;
+}
+
+/*================ CÔNG TẮC =================*/
+
+#switch{
+position:absolute;
+left:62%;
+bottom:225px;
+width:18px;
+height:28px;
+background:white;
+border:2px solid #aaa;
+border-radius:5px;
+cursor:pointer;
+}
+
+#switch::after{
+content:"";
+position:absolute;
+left:5px;
+top:3px;
+width:5px;
+height:10px;
+background:#666;
+border-radius:3px;
+transition:.25s;
+}
+
+#room.dark #switch::after{
+top:14px;
+} /*================ HỘP QUÀ =================*/
+
+#gift{
+position:absolute;
+left:110px;
+bottom:132px;
+font-size:26px;
+display:none;
+cursor:pointer;
+user-select:none;
+}
+
+#room.dark #gift{
+display:block;
+}
+
+/*================ CON MẮT =================*/
+
+.eye{
+position:absolute;
+font-size:18px;
+opacity:.9;
+pointer-events:none;
+user-select:none;
+animation:blink 3s infinite;
+}
+
+@keyframes blink{
+
+0%,44%,100%{
+transform:scaleY(1);
+}
+
+46%,48%{
+transform:scaleY(.08);
+}
+
+50%{
+transform:scaleY(1);
+}
+
+}
+
+/*================ NGOÀI TRỜI =================*/
+
+#outside{
+position:absolute;
+inset:0;
+display:none;
+overflow:hidden;
+background:linear-gradient(#8fdcff,#eefcff);
+}
+
+.sun{
+position:absolute;
+right:90px;
+top:40px;
+font-size:72px;
+}
+
+.cloud{
+position:absolute;
+font-size:24px;
+animation:cloud linear infinite;
+}
+
+.c1{
+top:45px;
+animation-duration:18s;
+}
+
+.c2{
+top:105px;
+animation-duration:24s;
+animation-delay:-8s;
+}
+
+.c3{
+top:175px;
+animation-duration:30s;
+animation-delay:-15s;
+}
+
+@keyframes cloud{
+from{left:-60px;}
+to{left:940px;}
+}
+
+.tree{
+position:absolute;
+bottom:130px;
+font-size:78px;
+}
+
+.t1{
+left:160px;
+}
+
+.t2{
+right:160px;
+}
+
+.ground{
+position:absolute;
+bottom:0;
+width:100%;
+height:130px;
+background:#69c867;
+}
+
+.back{
+position:absolute;
+left:18px;
+top:18px;
+padding:8px 18px;
+border:none;
+border-radius:20px;
+background:white;
+cursor:pointer;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="room">
+
+<div id="ceiling"></div>
+
+<div id="lamp">
+<div id="wire"></div>
+<div id="cap"></div>
+<div id="bulb"></div>
+</div>
+
+<div id="light"></div>
+
+<div id="door"></div>
+
+<div id="switch"></div>
+
+<div id="gift">🎁</div>
+
+<div id="floor"></div>
+
+</div>
+
+<div id="outside">
+
+<div class="sun">☀️</div>
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">☁️</div>
+
+<div class="tree t1">🌳</div>
+<div class="tree t2">🌳</div>
+
+<div class="ground"></div>
+
+<button class="back">🏠 Vào phòng</button>
+
+</div></div>
+
+<script>
+
+const room=document.getElementById("room");
+const outside=document.getElementById("outside");
+
+const sw=document.getElementById("switch");
+const door=document.getElementById("door");
+const back=document.querySelector(".back");
+const gift=document.getElementById("gift");
+
+/* Bật / tắt đèn */
+
+sw.onclick=function(){
+
+    room.classList.toggle("dark");
+
+    // Nếu bật đèn thì xóa mắt
+    if(!room.classList.contains("dark")){
+        document.querySelectorAll(".eye").forEach(e=>e.remove());
+    }
+
+};
+
+/* Ra ngoài */
+
+door.onclick=function(){
+
+    room.style.display="none";
+    outside.style.display="block";
+
+};
+
+/* Vào lại phòng */
+
+back.onclick=function(){
+
+    outside.style.display="none";
+    room.style.display="block";
+
+};
+
+/* Hộp quà */
+
+gift.onclick=function(){
+
+    // Chỉ hoạt động khi phòng tối
+    if(!room.classList.contains("dark")) return;
+
+    // Xóa mắt cũ
+    document.querySelectorAll(".eye").forEach(e=>e.remove());
+
+    // 4 vị trí cố định
+    const positions=[
+        {x:120,y:80},
+        {x:700,y:110},
+        {x:210,y:270},
+        {x:620,y:300}
+    ];
+
+    positions.forEach((p,i)=>{
+
+        const eye=document.createElement("div");
+
+        eye.className="eye";
+        eye.textContent="👁️";
+
+        eye.style.left=p.x+"px";
+        eye.style.top=p.y+"px";
+
+        // Mỗi mắt chớp lệch nhau một chút
+        eye.style.animationDelay=(i*0.4)+"s";
+
+        room.appendChild(eye);
+
+    });
+
+};
+
+</script>
+
+</body>
+</html>
